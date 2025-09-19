@@ -1,0 +1,8 @@
+<h2>Recommendations based on {{ book.title }}</h2>
+<ul>
+  {% for b in recommended %}
+    <li><a href="{% url 'book_detail' b.pk %}">{{ b.title }}</a></li>
+  {% empty %}
+    <li>No recommendations yet.</li>
+  {% endfor %}
+</ul>

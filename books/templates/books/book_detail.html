@@ -1,0 +1,13 @@
+<h2>{{ book.title }} - {{ book.author }}</h2>
+<p>{{ book.description }}</p>
+<a href="{% url 'add_review' book.pk %}">Add/Update Review</a> |
+<a href="{% url 'recommendations' book.pk %}">See Recommendations</a>
+
+<h3>Reviews</h3>
+<ul>
+  {% for r in reviews %}
+    <li>{{ r.user.username }}: {{ r.rating }} ★ - {{ r.comment }}</li>
+  {% empty %}
+    <li>No reviews yet.</li>
+  {% endfor %}
+</ul>
